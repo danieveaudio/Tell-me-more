@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Before We Meet v3.2, 24 Nov 2026. Built from v3.1 (3 Oct 2026). -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Before We Meet | Dani Eve</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -419,6 +420,26 @@ a:hover { text-decoration: none; }
 }
 .email-error.show { display: block; }
 
+/* ── QUICK FACTS + EXAMPLES (v3.2) ── */
+.qf { margin-top: 22px; }
+.ql {
+  display: block; font-size: 15px; font-weight: 700;
+  color: var(--ink); margin-bottom: 6px; line-height: 1.5;
+}
+.eg {
+  font-size: 14px; color: var(--grey); font-style: italic;
+  margin: -8px 0 14px; line-height: 1.6;
+}
+.checks { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.checks label {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 15.5px; color: var(--ink); cursor: pointer;
+}
+.checks input[type="checkbox"] {
+  width: 19px; height: 19px; flex-shrink: 0;
+  accent-color: var(--deep-purple);
+}
+
 @media(max-width:600px) {
   .wrap { padding: 16px 22px 100px; }
   .site-header { padding: 18px 22px; }
@@ -452,7 +473,7 @@ a:hover { text-decoration: none; }
 
   <div class="preamble-detail">
     <p><strong>How long will this take?</strong> Somewhere between 15 and 45 minutes, depending on how deep you want to go. Some people breeze through. Some people have revelations. Both are fine.</p>
-    <p><strong>What happens with your answers?</strong> They come to me (Dani) by email once you press send. Nobody else sees them. I read every word, and I come to our session with a preliminary read already forming. Please send them back by the day before our session.</p>
+    <p><strong>What happens with your answers?</strong> They come to me (Dani) by email once you press send. I use AI tools to help me sort my notes and build your plan, and beyond that your answers stay inside my practice, nothing gets posted or passed along. I read every word, and I come to our session with a preliminary read already forming. If we have a session booked, please send them back by the day before.</p>
     <p><strong>Can I come back to it?</strong> Yes. Your answers save automatically in your browser. Close the tab, come back later, everything will still be here. On a shared or work computer, there's a button on the last screen to clear them.</p>
     <p><strong>Do I have to answer everything?</strong> The only required field is your email (so I can reach you). Everything else is optional. But the more honest material you give me, the more useful our conversation will be.</p>
   </div>
@@ -481,6 +502,45 @@ a:hover { text-decoration: none; }
   <div style="margin-top:20px;">
     <label style="display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">Your name (whatever you want me to call you)</label>
     <input type="text" id="aName" placeholder="First name, full name, nickname, stage name, all good" />
+  </div>
+
+  <div style="margin-top:20px;">
+    <label for="aPronouns" style="display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">Your pronouns</label>
+    <input type="text" id="aPronouns" placeholder="she/her, they/them, he/him, whatever is yours" />
+  </div>
+
+  <div style="margin-top:20px;">
+    <label for="aBiz" style="display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">Your business, or the name you work under (if there is one)</label>
+    <input type="text" id="aBiz" placeholder="Skip this if there isn't one yet" />
+  </div>
+
+  <div style="margin-top:20px;">
+    <label for="aLinks" style="display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">Where can I see your work?</label>
+    <textarea id="aLinks" rows="2" placeholder="Website, booking link, Instagram, a shop. Paste whatever exists."></textarea>
+  </div>
+
+  <div style="margin-top:20px;">
+    <label for="aCity" style="display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">Where are you based?</label>
+    <input type="text" id="aCity" placeholder="City or neighbourhood" />
+  </div>
+
+  <div style="margin-top:32px;">
+    <h2>What brings you here?</h2>
+    <p class="guide">This tells me what you're expecting to happen next.</p>
+    <div class="paths" id="whyCards">
+      <div class="pcard" onclick="pickWhy('bmb',this)">
+        <strong>I've booked a Borrow My Brain.</strong>
+        <span>We have a session coming up and this is the pre-work.</span>
+      </div>
+      <div class="pcard" onclick="pickWhy('bigger',this)">
+        <strong>We're working on something bigger together.</strong>
+        <span>A build, a deep dive, or a plan that's already in motion.</span>
+      </div>
+      <div class="pcard" onclick="pickWhy('exploring',this)">
+        <strong>I'm exploring.</strong>
+        <span>Nothing is booked, you're curious about what's possible.</span>
+      </div>
+    </div>
   </div>
 
   <div class="nav-row">
@@ -512,7 +572,7 @@ a:hover { text-decoration: none; }
   <h2>Where are you starting from?</h2>
   <p class="guide">Pick whichever sounds most like you right now. This just helps me calibrate the questions and resources that show up as you go.</p>
 
-  <div class="paths">
+  <div class="paths" id="pathCards">
     <div class="pcard" onclick="pickPath('A',this)">
       <strong>I have a thing and I want to grow it.</strong>
       <span>You have a business, a practice, a creative body of work. It exists. Now you want to make it more visible, more sustainable, or both.</span>
@@ -635,13 +695,6 @@ a:hover { text-decoration: none; }
     </div>
   </div>
 
-  <div id="bonusA" class="bonus">
-    <div class="qnum">Bonus question (for anyone who already has something running)</div>
-    <h2>What do you already have in place?</h2>
-    <p class="guide">Products or offers, prices, where you sell or show up right now (shops, platforms, markets, social), and who actually buys. Rough is fine, and "not much yet" is a real answer.</p>
-    <textarea id="a13" placeholder="Walk me through it like you're showing me around." rows="4"></textarea>
-  </div>
-
   <div class="nav-row">
     <button class="btn-nav btn-back" onclick="go(3)">&larr; Back</button>
     <button class="btn-nav btn-next" onclick="go(5)">Continue &rarr;</button>
@@ -717,7 +770,8 @@ a:hover { text-decoration: none; }
 
   <div class="qnum">Question 9 of 12</div>
   <h2>What does your actual capacity look like right now?</h2>
-  <p class="guide">Hours per week you can realistically dedicate to this. Energy levels (honestly). Other commitments pulling at you. Health stuff, family stuff, life stuff. I'm not asking so I can push you harder. I'm asking so I can build a plan your body can actually sustain.</p>
+  <p class="guide">Hours per week you can realistically dedicate to this (if you make things, count the business side, not the making). Energy levels (honestly). Other commitments pulling at you. Health stuff, family stuff, life stuff. I'm not asking so I can push you harder. I'm asking so I can build a plan your body can actually sustain.</p>
+  <p class="eg">For example: "5 hours on a good week." Or: "Tuesdays are free, so maybe 6 focused hours."</p>
 
   <div id="n4" class="pnote">If capacity feels like a loaded question right now, that's information too. Write what's real, not what you think you should be able to handle.</div>
 
@@ -753,6 +807,7 @@ a:hover { text-decoration: none; }
     <div class="qnum">Question 11 of 12</div>
     <h2>The money question.</h2>
     <p class="guide">What does this need to do for you, financially? What's your financial picture? Are you supporting yourself with this work already? Is there a runway? A day job funding the dream? Savings with a deadline? I'm not asking to judge your number. I'm asking because strategy without financial honesty is just daydreaming with a spreadsheet.</p>
+    <p class="eg">For example: "Cover my studio rent, about $1,000 a month." Or: "I want to hit $50K this year."</p>
     <textarea id="a11" placeholder="Whatever you're comfortable sharing. Even 'I'd rather discuss this in person' is a valid answer." rows="3"></textarea>
 
     <button class="rt-btn" onclick="rt('r11',this)">Money is a hard topic for me</button>
@@ -788,15 +843,103 @@ a:hover { text-decoration: none; }
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
-     SECTION 8: REFLECTION
+     SECTION 8: THE QUICK FACTS (new in v3.2)
      ═══════════════════════════════════════════════════════ -->
 <div class="sec" id="s8">
+  <div class="sec-label">The Quick Facts</div>
+  <h2>The quick facts, short answers only.</h2>
+  <p class="guide" id="qfGuide">The big thinking is done. These are the practical bits that let me do my homework before we talk, so we don't spend our time together hunting for links and numbers. One line each is plenty, a ballpark beats a blank, and skip anything that doesn't apply.</p>
+
+  <div id="qfNote" class="pnote">Most of the quick facts are for people who already have something running, so there's only one here for you.</div>
+
+  <div id="qfBiz">
+    <div class="qf">
+      <label class="ql" for="f1">What do you offer right now?</label>
+      <textarea id="f1" rows="2" placeholder="Sessions, products, classes, commissions. A list is perfect."></textarea>
+    </div>
+    <div class="qf">
+      <label class="ql" for="f2">What does each one cost?</label>
+      <textarea id="f2" rows="2" placeholder="Rough prices are fine."></textarea>
+    </div>
+    <div class="qf">
+      <label class="ql" for="f3">Where do you sell or show up right now?</label>
+      <textarea id="f3" rows="2" placeholder="Shops, platforms, markets, directories, social."></textarea>
+    </div>
+    <div class="qf">
+      <label class="ql" for="f4">Think of your last three clients or buyers. Who were they, and how did each one find you?</label>
+      <textarea id="f4" rows="3" placeholder="A friend sent them, they searched for it, they saw a post, they walked past."></textarea>
+    </div>
+    <div class="qf">
+      <label class="ql" for="f5">What happens between someone finding you and paying you?</label>
+      <textarea id="f5" rows="3" placeholder="Walk me through the steps, even the awkward ones."></textarea>
+    </div>
+    <div class="qf">
+      <label class="ql" for="f6">Roughly what does a normal month look like right now?</label>
+      <input type="text" id="f6" placeholder="In clients, sales or dollars, whichever is easier. A ballpark is perfect." />
+    </div>
+    <div class="qf">
+      <label class="ql" for="f7">What do you use to run things, and do you have the logins?</label>
+      <textarea id="f7" rows="2" placeholder="Website, booking, payments, email list. Note anything someone else set up or holds the password for."></textarea>
+    </div>
+    <div class="qf">
+      <label class="ql" for="f8">Is anything already on the calendar in the next three months?</label>
+      <input type="text" id="f8" placeholder="A show, a launch, a deadline, a trip, a slow season." />
+    </div>
+    <div class="qf">
+      <label class="ql" for="f9">Any rules you have to work inside?</label>
+      <input type="text" id="f9" placeholder="A regulator, a contract, an employer, a landlord." />
+    </div>
+    <div class="qf">
+      <label class="ql" for="f10">Is anyone else part of decisions about the business?</label>
+      <input type="text" id="f10" placeholder="A partner, a co-owner, family, staff." />
+    </div>
+    <div class="qf">
+      <label class="ql" for="f11">Are you part of any program, grant, benefit or membership that could support this work or help pay for it?</label>
+      <input type="text" id="f11" placeholder="A newcomer program, an arts grant, a health spending account, a business association." />
+    </div>
+    <div class="qf">
+      <label class="ql" for="f12">If someone asked for proof that you're good at this, what would you point to?</label>
+      <textarea id="f12" rows="2" placeholder="Reviews, results, credentials, a client who keeps coming back."></textarea>
+    </div>
+  </div>
+
+  <div class="qf">
+    <div class="ql">When someone hands you a plan, what makes it stick?</div>
+    <p class="guide" style="margin-bottom:8px">Tick as many as you like. This shapes how I hand your plan back to you.</p>
+    <div class="checks" id="stickChecks">
+      <label><input type="checkbox" value="Written steps" /> Written steps</label>
+      <label><input type="checkbox" value="A checklist" /> A checklist</label>
+      <label><input type="checkbox" value="A voice note" /> A voice note</label>
+      <label><input type="checkbox" value="Talking it through" /> Talking it through</label>
+      <label><input type="checkbox" value="Something visual" /> Something visual</label>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-nav btn-back" onclick="go(7)">&larr; Back</button>
+    <button class="btn-nav btn-next" onclick="go(9)">Continue &rarr;</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECTION 9: WHAT HAPPENS NEXT
+     ═══════════════════════════════════════════════════════ -->
+<div class="sec" id="s9">
   <div class="sec-label">What Happens Next</div>
   <h2>Here's what happens next.</h2>
-  <p class="guide" style="margin-bottom:22px">Once I've read your answers, I'll reach out with what I think makes sense for you.</p>
+  <p class="guide" style="margin-bottom:22px" id="nextLine">Once I've read your answers, I'll reach out with what I think makes sense for you.</p>
 
   <div class="rbox" id="rbox">
-    <p>Nobody else sees your answers. I read every word, and I come to our session with a preliminary read already forming.</p>
+    <p id="rboxLine">Beyond the AI tools I use to sort my notes, your answers stay inside my practice. I read every word, and I come to our session with a preliminary read already forming.</p>
+  </div>
+
+  <div id="recBlock">
+    <div class="ql">I like to record our sessions so I can write your plan from what was actually said, not from memory. Is that okay with you?</div>
+    <div class="paths" id="recCards">
+      <div class="pcard" onclick="pickRec('yes',this)"><strong>Yes, record it.</strong></div>
+      <div class="pcard" onclick="pickRec('no',this)"><strong>I'd rather you didn't.</strong></div>
+      <div class="pcard" onclick="pickRec('talk',this)"><strong>Let's talk about it first.</strong></div>
+    </div>
   </div>
 
   <div class="ns mint">
@@ -809,26 +952,26 @@ a:hover { text-decoration: none; }
   </div>
 
   <div class="nav-row">
-    <button class="btn-nav btn-back" onclick="go(7)">&larr; Back</button>
-    <button class="btn-nav btn-next" onclick="go(9)">Send this to Dani &rarr;</button>
+    <button class="btn-nav btn-back" onclick="go(8)">&larr; Back</button>
+    <button class="btn-nav btn-next" onclick="go(10)">Send this to Dani &rarr;</button>
   </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
-     SECTION 9: SUBMIT
+     SECTION 10: SUBMIT
      ═══════════════════════════════════════════════════════ -->
-<div class="sec" id="s9">
+<div class="sec" id="s10">
   <div class="closing">
     <h2>You did the hard part.</h2>
     <p>Getting honest about where you are is the first move, and most people skip it entirely. You didn't. That tells me something good about you already.</p>
-    <p class="sig">I'll read your answers and come back with what I see. No pitch. Just a real conversation about what's possible.</p>
+    <p class="sig" id="sigLine">I'll read your answers and come back with what I see. No pitch. Just a real conversation about what's possible.</p>
   </div>
 
   <div class="hr"></div>
   <p style="font-size:14px;color:var(--grey);margin-bottom:14px">Your answers are summarized below. Send them to me, or copy them for your own records (or both).</p>
   <div class="summary" id="sumBox"></div>
   <div class="ns amber">
-    <div class="ns-head">Send this by the day before our session</div>
+    <div class="ns-head" id="sendHead">If we have a session booked, send this by the day before</div>
     <p>When it lands, I'll reply to say I've got it.</p>
   </div>
   <div class="btn-group">
@@ -847,9 +990,11 @@ a:hover { text-decoration: none; }
    NAVIGATION + STATE
    ═══════════════════════════════════════════════════════ */
 let path = '';
+let why = '';
+let rec = '';
 let cur = 0;
 let cleared = false;
-const TOTAL = 10;
+const TOTAL = 11;
 const STORAGE_KEY = 'wiwa_intake_v3';
 
 function go(n) {
@@ -859,7 +1004,7 @@ function go(n) {
   document.getElementById('s'+n).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
   document.getElementById('pf').style.width = ((cur/(TOTAL-1))*100)+'%';
-  if (n===9) buildSubmit();
+  if (n===10) buildSubmit();
 }
 
 function goWithEmailCheck(n) {
@@ -876,7 +1021,7 @@ function goWithEmailCheck(n) {
 
 function pickPath(p, el) {
   path = p;
-  document.querySelectorAll('.pcard').forEach(c=>c.classList.remove('on'));
+  document.querySelectorAll('#pathCards .pcard').forEach(c=>c.classList.remove('on'));
   el.classList.add('on');
   // Show path-conditional notes for B and C
   const show = (p==='B'||p==='C');
@@ -884,8 +1029,82 @@ function pickPath(p, el) {
     const el = document.getElementById(id);
     if (el) { if(show) el.classList.add('visible'); else el.classList.remove('visible'); }
   });
-  document.getElementById('bonusA').classList.toggle('visible', p==='A');
+  applyPath();
   saveState();
+}
+
+// Paths B and C skip the business quick facts and keep the one about how a plan sticks.
+function applyPath() {
+  const bc = (path==='B'||path==='C');
+  const biz = document.getElementById('qfBiz');
+  const note = document.getElementById('qfNote');
+  if (biz) biz.style.display = bc ? 'none' : 'block';
+  const guide = document.getElementById('qfGuide');
+  if (guide) guide.style.display = bc ? 'none' : 'block';
+  if (note) note.classList.toggle('visible', bc);
+}
+
+/* ──────────────────────────────────────────────────────
+   WHAT BRINGS YOU HERE: the closing lines change to match.
+   Edit the wording here. '' is what shows when nothing
+   was picked.
+   ────────────────────────────────────────────────────── */
+const WHY_TEXT = {
+  '': {
+    next: "Once I've read your answers, I'll reach out with what I think makes sense for you.",
+    rbox: "Beyond the AI tools I use to sort my notes, your answers stay inside my practice. I read every word, and I come to our session with a preliminary read already forming.",
+    sig: "I'll read your answers and come back with what I see. No pitch. Just a real conversation about what's possible.",
+    send: "If we have a session booked, send this by the day before"
+  },
+  bmb: {
+    next: "Once I've read your answers, I'll bring a short first look at the baseline pieces I'd start with, we talk it through in our session, and afterwards you get your Game Plan in writing.",
+    rbox: "Beyond the AI tools I use to sort my notes, your answers stay inside my practice. I read every word, and I come to our session with a preliminary read already forming.",
+    sig: "I'll read your answers and bring what I see to our session.",
+    send: "Send this by the day before our session"
+  },
+  bigger: {
+    next: "Once I've read your answers, they go straight into the work we're already doing, and I'll bring what I see to our next conversation.",
+    rbox: "Beyond the AI tools I use to sort my notes, your answers stay inside my practice. I read every word, and I come to our next conversation with a preliminary read already forming.",
+    sig: "I'll read your answers and bring what I see to our next conversation.",
+    send: "Send this before we next talk"
+  },
+  exploring: {
+    next: "Once I've read your answers, I'll reach out with what I think makes sense for you.",
+    rbox: "Beyond the AI tools I use to sort my notes, your answers stay inside my practice. I read every word before I reply.",
+    sig: "I'll read your answers and come back with what I see. No pitch. Just a real conversation about what's possible.",
+    send: "Send this whenever you're ready"
+  }
+};
+
+function applyWhy() {
+  const t = WHY_TEXT[why] || WHY_TEXT[''];
+  const set = function(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set('nextLine', t.next);
+  set('rboxLine', t.rbox);
+  set('sigLine', t.sig);
+  set('sendHead', t.send);
+  // Nothing is booked for someone exploring, so the recording question stays out of their way.
+  const rb = document.getElementById('recBlock');
+  if (rb) rb.style.display = (why==='exploring') ? 'none' : 'block';
+}
+
+function pickWhy(w, el) {
+  why = w;
+  document.querySelectorAll('#whyCards .pcard').forEach(c=>c.classList.remove('on'));
+  if (el) el.classList.add('on');
+  applyWhy();
+  saveState();
+}
+
+function pickRec(r, el) {
+  rec = r;
+  document.querySelectorAll('#recCards .pcard').forEach(c=>c.classList.remove('on'));
+  if (el) el.classList.add('on');
+  saveState();
+}
+
+function sticks() {
+  return Array.from(document.querySelectorAll('#stickChecks input:checked')).map(function(c) { return c.value; });
 }
 
 function rt(id, btn) {
@@ -901,7 +1120,12 @@ function val(id) {
 function allAnswers() {
   return {
     email: val('aEmail'), name: val('aName'),
-    path, pathDetail: val('a0'), bonusA: val('a13'),
+    pronouns: val('aPronouns'), biz: val('aBiz'), links: val('aLinks'), city: val('aCity'),
+    why, rec, path, pathDetail: val('a0'),
+    f1:val('f1'), f2:val('f2'), f3:val('f3'), f4:val('f4'),
+    f5:val('f5'), f6:val('f6'), f7:val('f7'), f8:val('f8'),
+    f9:val('f9'), f10:val('f10'), f11:val('f11'), f12:val('f12'),
+    sticks: sticks(),
     q1:val('a1'), q2:val('a2'), q3:val('a3'),
     q4:val('a4'), q5:val('a5'), q6:val('a6'),
     q7:val('a7'), q8:val('a8'), q9:val('a9'),
@@ -915,7 +1139,7 @@ function allAnswers() {
 function saveState() {
   if (cleared) return;
   try {
-    const state = { ...allAnswers(), section: cur };
+    const state = { ...allAnswers(), section: cur, v: 32 };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     const note = document.getElementById('savedNote');
     note.classList.add('show');
@@ -923,50 +1147,61 @@ function saveState() {
   } catch(e) { /* silent fail if storage unavailable */ }
 }
 
+const FIELD_MAP = {
+  email:'aEmail', name:'aName', pronouns:'aPronouns', biz:'aBiz', links:'aLinks', city:'aCity',
+  pathDetail:'a0',
+  q1:'a1', q2:'a2', q3:'a3', q4:'a4', q5:'a5', q6:'a6',
+  q7:'a7', q8:'a8', q9:'a9', q10:'a10', q11:'a11', q12:'a12',
+  f1:'f1', f2:'f2', f3:'f3', f4:'f4', f5:'f5', f6:'f6',
+  f7:'f7', f8:'f8', f9:'f9', f10:'f10', f11:'f11', f12:'f12'
+};
+
+function markCard(group, idx) {
+  const cards = document.querySelectorAll(group + ' .pcard');
+  if (idx !== undefined && cards[idx]) cards[idx].classList.add('on');
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const s = JSON.parse(raw);
-    if (s.email) document.getElementById('aEmail').value = s.email;
-    if (s.name) document.getElementById('aName').value = s.name;
-    if (s.pathDetail) document.getElementById('a0').value = s.pathDetail;
-    if (s.q1) document.getElementById('a1').value = s.q1;
-    if (s.q2) document.getElementById('a2').value = s.q2;
-    if (s.q3) document.getElementById('a3').value = s.q3;
-    if (s.q4) document.getElementById('a4').value = s.q4;
-    if (s.q5) document.getElementById('a5').value = s.q5;
-    if (s.q6) document.getElementById('a6').value = s.q6;
-    if (s.q7) document.getElementById('a7').value = s.q7;
-    if (s.q8) document.getElementById('a8').value = s.q8;
-    if (s.q9) document.getElementById('a9').value = s.q9;
-    if (s.q10) document.getElementById('a10').value = s.q10;
-    if (s.q11) document.getElementById('a11').value = s.q11;
-    if (s.q12) document.getElementById('a12').value = s.q12;
-    if (s.bonusA) document.getElementById('a13').value = s.bonusA;
-    if (s.path==='A') document.getElementById('bonusA').classList.add('visible');
+    // Answers saved by v3.1: the old bonus answer moves into the first quick fact,
+    // and the last two screens moved along by one.
+    if (!s.v) {
+      if (s.bonusA && !s.f1) s.f1 = s.bonusA;
+      if (s.section >= 8) s.section += 1;
+    }
+    Object.keys(FIELD_MAP).forEach(function(k) {
+      const el = document.getElementById(FIELD_MAP[k]);
+      if (el && s[k]) el.value = s[k];
+    });
+    if (Array.isArray(s.sticks)) {
+      document.querySelectorAll('#stickChecks input').forEach(function(c) { c.checked = s.sticks.indexOf(c.value) !== -1; });
+    }
     if (s.path) {
       path = s.path;
-      const idx = {A:0,B:1,C:2}[s.path];
-      if (idx !== undefined) {
-        const cards = document.querySelectorAll('.pcard');
-        if (cards[idx]) { cards[idx].classList.add('on'); }
-        if (s.path==='B'||s.path==='C') {
-          ['n1','n2','n3','n4'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('visible');
-          });
-        }
+      markCard('#pathCards', {A:0,B:1,C:2}[s.path]);
+      if (s.path==='B'||s.path==='C') {
+        ['n1','n2','n3','n4'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('visible');
+        });
       }
     }
+    if (s.why) { why = s.why; markCard('#whyCards', {bmb:0,bigger:1,exploring:2}[s.why]); }
+    if (s.rec) { rec = s.rec; markCard('#recCards', {yes:0,no:1,talk:2}[s.rec]); }
+    applyPath();
+    applyWhy();
     // If they had progress, offer to resume
-    if (s.section && s.section > 0) {
+    if (s.section && s.section > 0 && s.section < TOTAL) {
       const resume = confirm('Welcome back. You have saved answers from last time. Pick up where you left off?');
       if (resume) {
         document.getElementById('s0').classList.remove('active');
         cur = s.section;
         document.getElementById('s'+cur).classList.add('active');
         document.getElementById('pf').style.width = ((cur/(TOTAL-1))*100)+'%';
+        if (cur===10) buildSubmit();
       }
     }
   } catch(e) { /* silent fail */ }
@@ -990,14 +1225,41 @@ document.addEventListener('input', function(e) {
    ────────────────────────────────────────────────────── */
 const TO_EMAIL = 'hello@danieve.com';
 
+const WHY_LABEL = {
+  bmb: 'Booked a Borrow My Brain',
+  bigger: 'Working on something bigger together',
+  exploring: 'Exploring'
+};
+const REC_LABEL = { yes: 'Yes, record it', no: 'Would rather not be recorded', talk: 'Wants to talk about it first' };
+const QUICK_FACTS = [
+  ['Offers', 'f1'],
+  ['Prices', 'f2'],
+  ['Where they sell or show up', 'f3'],
+  ['Last three clients and how they found them', 'f4'],
+  ['From finding to paying', 'f5'],
+  ['A normal month', 'f6'],
+  ['Tools and logins', 'f7'],
+  ['Dated in the next three months', 'f8'],
+  ['Rules they work inside', 'f9'],
+  ['Who else decides', 'f10'],
+  ['Programs, grants, benefits', 'f11'],
+  ['Proof', 'f12']
+];
+
 function summaryText() {
   const a = allAnswers();
+  const bc = (a.path==='B'||a.path==='C');
   const lines = [
     'BEFORE WE MEET | INTAKE FORM',
     '================================',
     '',
     'NAME: ' + (a.name || '(not given)'),
+    'PRONOUNS: ' + (a.pronouns || '(not given)'),
     'EMAIL: ' + (a.email || '(not given)'),
+    'BUSINESS: ' + (a.biz || '(not given)'),
+    'LINKS: ' + (a.links || '(not given)'),
+    'BASED IN: ' + (a.city || '(not given)'),
+    'HERE FOR: ' + (WHY_LABEL[a.why] || '(not selected)'),
     'PATH: ' + (a.path==='A'?'Has a thing, wants to grow':a.path==='B'?'Wants something different':a.path==='C'?'Exhausted, figuring it out':'(not selected)')
   ];
   if (a.pathDetail) lines.push('Context: ' + a.pathDetail);
@@ -1015,7 +1277,19 @@ function summaryText() {
     ['11. FINANCIAL PICTURE', 'q11'],
     ['12. ANYTHING ELSE', 'q12']
   ].forEach(function(q) { lines.push('', q[0], a[q[1]] || '(skipped)'); });
-  if (a.path==='A') lines.push('', 'BONUS (PATH A). WHAT THEY ALREADY HAVE IN PLACE', a.bonusA || '(skipped)');
+
+  // Quick facts: answered ones in full, unanswered ones on a single line, to keep the email short.
+  lines.push('', 'THE QUICK FACTS');
+  const blank = [];
+  if (!bc) {
+    QUICK_FACTS.forEach(function(f) {
+      if (a[f[1]]) lines.push(f[0] + ': ' + a[f[1]]);
+      else blank.push(f[0]);
+    });
+    if (blank.length) lines.push('Not answered: ' + blank.join(', '));
+  }
+  lines.push('How a plan sticks: ' + (a.sticks.length ? a.sticks.join(', ') : '(not answered)'));
+  if (a.why !== 'exploring') lines.push('', 'RECORDING: ' + (REC_LABEL[a.rec] || '(not answered)'));
   return lines.join('\n');
 }
 
@@ -1077,7 +1351,7 @@ function doCopy() {
 /* ═══════════════════════════════════════════════════════
    INIT
    ═══════════════════════════════════════════════════════ */
-window.addEventListener('DOMContentLoaded', loadState);
+window.addEventListener('DOMContentLoaded', function() { loadState(); applyPath(); applyWhy(); });
 </script>
 </body>
 </html>
